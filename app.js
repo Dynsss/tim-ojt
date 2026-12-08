@@ -54,7 +54,7 @@ var tasks = [
     "g",
     "Mengintegrasikan data tugas",
     "Menampilkan tugas, status, dan anggota tim.",
-    "Siswa 06",
+    "Fadhli Al Fajri",
     1,
   ],
   [
