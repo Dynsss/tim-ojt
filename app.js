@@ -1,16 +1,16 @@
 var PAGES=["beranda","target","tugas","siswa"];
 var ST=["Belum dimulai","Dikerjakan","Selesai"];
 var tasks=[
-["AG-01","a","Menyusun struktur website","Sitemap dan alur navigasi empat halaman.","Siswa 01",2],
+["AG-01","a","Menyusun struktur website","Sitemap dan alur navigasi empat halaman.","Radhin Arya Wijaya",2],
 ["AG-02","a","Merancang halaman utama","Desain beranda dan narasi tujuan website.","Siswa 02",1],
 ["AG-03","a","Mendesain halaman profil siswa","Kartu profil dan akses ke CV online.","Siswa 03",1],
-["AG-04","a","Review konsistensi antarmuka","Pemeriksaan tipografi, warna, dan responsivitas.","Siswa 01",0],
+["AG-04","a","Review konsistensi antarmuka","Pemeriksaan tipografi, warna, dan responsivitas.","Radhin Arya Wijaya",0],
 ["GM-01","g","Menyiapkan struktur proyek","Repositori dan struktur halaman website.","Siswa 04",2],
 ["GM-02","g","Membangun halaman website","Implementasi tampilan dan komponen utama.","Siswa 05",1],
 ["GM-03","g","Mengintegrasikan data tugas","Menampilkan tugas, status, dan anggota tim.","Siswa 06",1],
 ["GM-04","g","Menguji navigasi dan tautan CV","Memastikan halaman dan tautan bekerja baik.","Siswa 04",0]];
 var studs=[
-["a","Siswa 01","UI/UX Designer","Menata alur dan pengalaman pengguna yang sederhana dan bermakna.",["Wireframe","User flow"]],
+["a","Radhin Arya Wijaya","UI/UX Designer","Menata alur dan pengalaman pengguna yang sederhana dan bermakna.",["Wireframe","User flow"],"https://radhin-portofolio.netlify.app/"],
 ["a","Siswa 02","UI Designer","Menyiapkan ide menjadi antarmuka digital yang konsisten dan mudah digunakan.",["UI design","Layout"]],
 ["a","Siswa 03","Visual Designer","Mengolah detail visual agar setiap halaman terasa jelas dan selaras.",["Typography","Visual design"]],
 ["g","Siswa 04","Front-end Developer","Mengubah rancangan antarmuka menjadi halaman web yang responsif.",["HTML & CSS","Responsive"]],
@@ -41,7 +41,7 @@ function setTask(v){fTask=v;renderTasks()}
 function cycle(i){var t=tasks[i];t[5]=(t[5]+1)%3;renderTasks();toast(t[0]+" diubah menjadi "+ST[t[5]])}
 function renderStuds(){
 $("schips").innerHTML=chipsHtml([["all","Semua tim"],["a","Antigravity"],["g","Gemini"]],fTeam,"setTeam");
-$("studs").innerHTML=studs.map(function(s,i){return [s,i]}).filter(function(x){return fTeam==="all"||x[0][0]===fTeam}).map(function(x){var s=x[0],i=x[1];return '<div class="card stu '+s[0]+'"><div class="top"><span class="badge '+s[0]+'">'+(s[0]==="a"?"Antigravity":"Gemini")+'</span>/ 0'+(i+1)+'</div><h3>'+s[1]+'</h3><div class="role">'+s[2]+'</div><p class="mut sm">'+s[3]+'</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">'+s[4].map(function(k){return '<span class="k">'+esc(k)+'</span>'}).join("")+'</div><button class="btn" onclick="toast(\''+s[1]+': tautan CV belum diatur\')">Lihat CV online ↗</button><p class="sm mut" style="text-align:center;font-size:11px">Tautan CV belum ditambahkan</p></div>'}).join("")}
+$("studs").innerHTML=studs.map(function(s,i){return [s,i]}).filter(function(x){return fTeam==="all"||x[0][0]===fTeam}).map(function(x){var s=x[0],i=x[1];var cvBtn=s[5]?'<a class="btn" href="'+s[5]+'" target="_blank" rel="noopener noreferrer">Lihat CV online ↗</a><p class="sm mut" style="text-align:center;font-size:11px">Portofolio CV online tersedia</p>':'<button class="btn" onclick="toast(\''+s[1]+': tautan CV belum diatur\')">Lihat CV online ↗</button><p class="sm mut" style="text-align:center;font-size:11px">Tautan CV belum ditambahkan</p>';return '<div class="card stu '+s[0]+'"><div class="top"><span class="badge '+s[0]+'">'+(s[0]==="a"?"Antigravity":"Gemini")+'</span>/ 0'+(i+1)+'</div><h3>'+s[1]+'</h3><div class="role">'+s[2]+'</div><p class="mut sm">'+s[3]+'</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">'+s[4].map(function(k){return '<span class="k">'+esc(k)+'</span>'}).join("")+'</div>'+cvBtn+'</div>'}).join("")}
 function setTeam(v){fTeam=v;renderStuds()}
 function route(){
 var h=(location.hash||"").replace("#","");if(PAGES.indexOf(h)<0)h="beranda";
