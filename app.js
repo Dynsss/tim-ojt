@@ -8,14 +8,14 @@ var tasks=[
 ["GM-01","g","Menyiapkan struktur proyek","Repositori dan struktur halaman website.","Siswa 04",2],
 ["GM-02","g","Membangun halaman website","Implementasi tampilan dan komponen utama.","Siswa 05",1],
 ["GM-03","g","Mengintegrasikan data tugas","Menampilkan tugas, status, dan anggota tim.","Siswa 06",1],
-["GM-04","g","Menguji navigasi dan tautan CV","Memastikan halaman dan tautan bekerja baik.",Fachri Alfarizky",0]];
+["GM-04","g","Menguji navigasi dan tautan CV","Memastikan halaman dan tautan bekerja baik.","Fachri Alfarizky",0]];
 var studs=[
 ["a","Radhin Arya Wijaya","UI/UX Designer","Menata alur dan pengalaman pengguna yang sederhana dan bermakna.",["Wireframe","User flow"],"https://radhin-portofolio.netlify.app/"],
 ["a","Siswa 02","UI Designer","Menyiapkan ide menjadi antarmuka digital yang konsisten dan mudah digunakan.",["UI design","Layout"]],
 ["a","Siswa 03","Visual Designer","Mengolah detail visual agar setiap halaman terasa jelas dan selaras.",["Typography","Visual design"]],
 ["g","Siswa 04","Front-end Developer","Mengubah rancangan antarmuka menjadi halaman web yang responsif.",["HTML & CSS","Responsive"]],
 ["g","Siswa 05","Web Developer","Menyusun komponen dan menghubungkan konten menjadi pengalaman yang utuh.",["JavaScript","Web development"]],
-["g","Fachri Alfarizky","Quality Assurance","Memastikan fitur, navigasi, dan tautan berfungsi sesuai kebutuhan.",["Testing","Documentation"]]];
+["g","Fachri Alfarizky","Quality Assurance","Memastikan fitur, navigasi, dan tautan berfungsi sesuai kebutuhan.",["Testing","Documentation"], "https://live-profile-fachri.vercel.app/"]];
 var road=[
 ["Orientasi & perencanaan","Memahami kebutuhan proyek, membagi peran, dan menyepakati cara kerja.","Fondasi","Brief proyek • Pembagian tim","Hasil: brief proyek, daftar peran, dan aturan kerja tim."],
 ["Eksplorasi & perancangan","Menyusun alur pengguna, wireframe, dan rancangan antarmuka website.","Perancangan","Sitemap • Wireframe • Desain UI","Hasil: sitemap, wireframe empat halaman, dan desain UI."],
@@ -47,7 +47,7 @@ function route(){
 var h=(location.hash||"").replace("#","");if(PAGES.indexOf(h)<0)h="beranda";
 PAGES.forEach(function(p){$("p-"+p).classList.toggle("on",p===h)});
 document.querySelectorAll("nav a").forEach(function(a){var on=a.dataset.p===h;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-document.title=h.charAt(0).toUpperCase()+h.slice(1)+" • toco.id ";
+document.title=h.charAt(0).toUpperCase()+h.slice(1)+"toco.id";
 window.scrollTo(0,0)}
 document.addEventListener("click",function(e){var a=e.target.closest("[data-team]");if(a)fTask="all"});
 window.addEventListener("hashchange",route);
