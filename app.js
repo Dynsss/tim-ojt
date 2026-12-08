@@ -8,7 +8,7 @@ var tasks=[
 ["GM-01","g","Menyiapkan struktur proyek","Repositori dan struktur halaman website.","Siswa 04",2],
 ["GM-02","g","Membangun halaman website","Implementasi tampilan dan komponen utama.","Siswa 05",1],
 ["GM-03","g","Mengintegrasikan data tugas","Menampilkan tugas, status, dan anggota tim.","Siswa 06",1],
-["GM-04","g","Menguji navigasi dan tautan CV","Memastikan halaman dan tautan bekerja baik.","Siswa 04",0]];
+["GM-04","g","Menguji navigasi dan tautan CV","Memastikan halaman dan tautan bekerja baik.",Fachri Alfarizky",0]];
 var studs=[
 ["a","Radhin Arya Wijaya","UI/UX Designer","Menata alur dan pengalaman pengguna yang sederhana dan bermakna.",["Wireframe","User flow"],"https://radhin-portofolio.netlify.app/"],
 ["a","Siswa 02","UI Designer","Menyiapkan ide menjadi antarmuka digital yang konsisten dan mudah digunakan.",["UI design","Layout"]],
