@@ -114,6 +114,7 @@ var studs = [
     "Quality Assurance",
     "Memastikan fitur, navigasi, dan tautan berfungsi sesuai kebutuhan.",
     ["Testing", "Documentation"],
+    "https://live-profile-fachri.vercel.app/",
   ],
 ];
 
