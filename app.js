@@ -38,7 +38,7 @@ var tasks = [
     "g",
     "Menyiapkan struktur proyek",
     "Repositori dan struktur halaman website.",
-    "Siswa 04",
+    "Fachri Alfarizky",
     2,
   ],
   [
