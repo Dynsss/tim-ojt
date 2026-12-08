@@ -8,19 +8,23 @@ var tasks=[
 ["GM-01","g","Menyiapkan struktur proyek","Repositori dan struktur halaman website.","Siswa 04",2],
 ["GM-02","g","Membangun halaman website","Implementasi tampilan dan komponen utama.","Siswa 05",1],
 ["GM-03","g","Mengintegrasikan data tugas","Menampilkan tugas, status, dan anggota tim.","Siswa 06",1],
-["GM-04","g","Menguji navigasi dan tautan CV","Memastikan halaman dan tautan bekerja baik.","Fachri Alfarizky",0]];
+["GM-04","g","Menguji navigasi dan tautan CV","Memastikan halaman dan tautan bekerja baik.", "Fachri Alfarizky",0];
+]
+
 var studs=[
 ["a","Radhin Arya Wijaya","UI/UX Designer","Menata alur dan pengalaman pengguna yang sederhana dan bermakna.",["Wireframe","User flow"],"https://radhin-portofolio.netlify.app/"],
 ["a","Siswa 02","UI Designer","Menyiapkan ide menjadi antarmuka digital yang konsisten dan mudah digunakan.",["UI design","Layout"]],
 ["a","Siswa 03","Visual Designer","Mengolah detail visual agar setiap halaman terasa jelas dan selaras.",["Typography","Visual design"]],
 ["g","Siswa 04","Front-end Developer","Mengubah rancangan antarmuka menjadi halaman web yang responsif.",["HTML & CSS","Responsive"]],
-["g","Siswa 05","Web Developer","Menyusun komponen dan menghubungkan konten menjadi pengalaman yang utuh.",["JavaScript","Web development"]],
-["g","Fachri Alfarizky","Quality Assurance","Memastikan fitur, navigasi, dan tautan berfungsi sesuai kebutuhan.",["Testing","Documentation"],"https://live-profile-fachri.vercel.app/"]];
+["g","Fadhli Al Fajri","Web Developer","Menyusun komponen dan menghubungkan konten menjadi pengalaman yang utuh.",["JavaScript","Web development"], "https://my-profile-sable-phi.vercel.app/"],
+["g","Fachri Alfarizky","Quality Assurance","Memastikan fitur, navigasi, dan tautan berfungsi sesuai kebutuhan.",["Testing","Documentation"]]];
+
 var road=[
 ["Orientasi & perencanaan","Memahami kebutuhan proyek, membagi peran, dan menyepakati cara kerja.","Fondasi","Brief proyek • Pembagian tim","Hasil: brief proyek, daftar peran, dan aturan kerja tim."],
 ["Eksplorasi & perancangan","Menyusun alur pengguna, wireframe, dan rancangan antarmuka website.","Perancangan","Sitemap • Wireframe • Desain UI","Hasil: sitemap, wireframe empat halaman, dan desain UI."],
 ["Pengembangan & kolaborasi","Membangun halaman, mengintegrasikan konten, dan melakukan review bersama.","Implementasi","Halaman website • Dokumentasi","Hasil: halaman website berfungsi dan dokumentasi proses."],
 ["Pengujian & presentasi","Menguji hasil, menyempurnakan detail, dan mempresentasikan karya akhir.","Penyelesaian","Laporan pengujian • Demo • CV online","Hasil: laporan pengujian, demo, dan enam CV online."]];
+
 var fTask="all",fTeam="all",toastT;
 function $(i){return document.getElementById(i)}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2200)}
