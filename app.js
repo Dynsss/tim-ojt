@@ -15,7 +15,7 @@ var studs=[
 ["a","Siswa 03","Visual Designer","Mengolah detail visual agar setiap halaman terasa jelas dan selaras.",["Typography","Visual design"]],
 ["g","Siswa 04","Front-end Developer","Mengubah rancangan antarmuka menjadi halaman web yang responsif.",["HTML & CSS","Responsive"]],
 ["g","Siswa 05","Web Developer","Menyusun komponen dan menghubungkan konten menjadi pengalaman yang utuh.",["JavaScript","Web development"]],
-["g","Siswa 06","Quality Assurance","Memastikan fitur, navigasi, dan tautan berfungsi sesuai kebutuhan.",["Testing","Documentation"]]];
+["g","Fachri Alfarizky","Quality Assurance","Memastikan fitur, navigasi, dan tautan berfungsi sesuai kebutuhan.",["Testing","Documentation"]]];
 var road=[
 ["Orientasi & perencanaan","Memahami kebutuhan proyek, membagi peran, dan menyepakati cara kerja.","Fondasi","Brief proyek • Pembagian tim","Hasil: brief proyek, daftar peran, dan aturan kerja tim."],
 ["Eksplorasi & perancangan","Menyusun alur pengguna, wireframe, dan rancangan antarmuka website.","Perancangan","Sitemap • Wireframe • Desain UI","Hasil: sitemap, wireframe empat halaman, dan desain UI."],
