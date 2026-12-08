@@ -47,7 +47,7 @@ function route(){
 var h=(location.hash||"").replace("#","");if(PAGES.indexOf(h)<0)h="beranda";
 PAGES.forEach(function(p){$("p-"+p).classList.toggle("on",p===h)});
 document.querySelectorAll("nav a").forEach(function(a){var on=a.dataset.p===h;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-document.title=h.charAt(0).toUpperCase()+h.slice(1)+" • ojt / space";
+document.title=h.charAt(0).toUpperCase()+h.slice(1)+" • toco.id ";
 window.scrollTo(0,0)}
 document.addEventListener("click",function(e){var a=e.target.closest("[data-team]");if(a)fTask="all"});
 window.addEventListener("hashchange",route);
