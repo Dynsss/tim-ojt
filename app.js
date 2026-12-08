@@ -46,7 +46,7 @@ var tasks = [
     "g",
     "Membangun halaman website",
     "Implementasi tampilan dan komponen utama.",
-    "Siswa 05",
+    "Ashabudinar Panji Samudra",
     1,
   ],
   [
