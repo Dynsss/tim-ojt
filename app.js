@@ -1,4 +1,3 @@
- HEAD
 var PAGES = ["beranda", "target", "tugas", "siswa"];
 var ST = ["Belum dimulai", "Dikerjakan", "Selesai"];
 var tasks = [
