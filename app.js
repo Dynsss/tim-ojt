@@ -15,7 +15,7 @@ var studs=[
 ["a","Siswa 03","Visual Designer","Mengolah detail visual agar setiap halaman terasa jelas dan selaras.",["Typography","Visual design"]],
 ["g","Siswa 04","Front-end Developer","Mengubah rancangan antarmuka menjadi halaman web yang responsif.",["HTML & CSS","Responsive"]],
 ["g","Siswa 05","Web Developer","Menyusun komponen dan menghubungkan konten menjadi pengalaman yang utuh.",["JavaScript","Web development"]],
-["g","Fachri Alfarizky","Quality Assurance","Memastikan fitur, navigasi, dan tautan berfungsi sesuai kebutuhan.",["Testing","Documentation"], "https://live-profile-fachri.vercel.app/"]];
+["g","Fachri Alfarizky","Quality Assurance","Memastikan fitur, navigasi, dan tautan berfungsi sesuai kebutuhan.",["Testing","Documentation"],"https://live-profile-fachri.vercel.app/"]];
 var road=[
 ["Orientasi & perencanaan","Memahami kebutuhan proyek, membagi peran, dan menyepakati cara kerja.","Fondasi","Brief proyek • Pembagian tim","Hasil: brief proyek, daftar peran, dan aturan kerja tim."],
 ["Eksplorasi & perancangan","Menyusun alur pengguna, wireframe, dan rancangan antarmuka website.","Perancangan","Sitemap • Wireframe • Desain UI","Hasil: sitemap, wireframe empat halaman, dan desain UI."],
