@@ -5,6 +5,7 @@ import Header from "./components/Header.jsx";
 import Toast from "./components/Toast.jsx";
 import { statuses, tasks } from "./data/ojtData.js";
 import BerandaPage from "./pages/BerandaPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
 import SiswaPage from "./pages/SiswaPage.jsx";
 import TargetPage from "./pages/TargetPage.jsx";
 import TugasPage from "./pages/TugasPage.jsx";
@@ -14,6 +15,7 @@ const routeTitles = {
   "/target": "Target",
   "/tugas": "Tugas",
   "/siswa": "Siswa",
+  "/login": "Login",
 };
 
 function App() {
@@ -21,6 +23,7 @@ function App() {
   const [taskFilter, setTaskFilter] = useState("all");
   const [taskStatuses, setTaskStatuses] = useState(() => tasks.map((task) => task[5]));
   const [toastMessage, setToastMessage] = useState("");
+  const [currentUser, setCurrentUser] = useState(null);
 
   useEffect(() => {
     const pageTitle = routeTitles[pathname] || "Beranda";
@@ -44,9 +47,14 @@ function App() {
     showToast(`${tasks[index][0]} diubah menjadi ${statuses[nextStatus]}`);
   };
 
+  const handleLogout = () => {
+    setCurrentUser(null);
+    showToast("Anda telah keluar.");
+  };
+
   return (
     <>
-      <Header />
+      <Header currentUser={currentUser} onLogout={handleLogout} />
 
       <main>
         <Routes>
@@ -67,6 +75,17 @@ function App() {
             }
           />
           <Route path="/siswa" element={<SiswaPage onShowToast={showToast} />} />
+          <Route
+            path="/login"
+            element={
+              <LoginPage
+                currentUser={currentUser}
+                onLogin={setCurrentUser}
+                onLogout={handleLogout}
+                onShowToast={showToast}
+              />
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
