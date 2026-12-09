@@ -5,6 +5,7 @@ import Header from "./components/Header.jsx";
 import Toast from "./components/Toast.jsx";
 import { statuses, tasks } from "./data/ojtData.js";
 import BerandaPage from "./pages/BerandaPage.jsx";
+import RegisterPage from "./pages/RegisterPage.jsx";
 import SiswaPage from "./pages/SiswaPage.jsx";
 import TargetPage from "./pages/TargetPage.jsx";
 import TugasPage from "./pages/TugasPage.jsx";
@@ -14,6 +15,7 @@ const routeTitles = {
   "/target": "Target",
   "/tugas": "Tugas",
   "/siswa": "Siswa",
+  "/register": "Register",
 };
 
 function App() {
@@ -21,6 +23,8 @@ function App() {
   const [taskFilter, setTaskFilter] = useState("all");
   const [taskStatuses, setTaskStatuses] = useState(() => tasks.map((task) => task[5]));
   const [toastMessage, setToastMessage] = useState("");
+
+  const isAuthPage = pathname === "/register" || pathname === "/login";
 
   useEffect(() => {
     const pageTitle = routeTitles[pathname] || "Beranda";
@@ -41,12 +45,12 @@ function App() {
     setTaskStatuses((current) =>
       current.map((status, taskIndex) => (taskIndex === index ? nextStatus : status)),
     );
-    showToast(`${tasks[index][0]} diubah menjadi ${statuses[nextStatus]}`);
+    showToast(`${tasks[index][0]} diubah menjadi${statuses[nextStatus]}`);
   };
 
   return (
     <>
-      <Header />
+      {!isAuthPage && <Header />}
 
       <main>
         <Routes>
@@ -67,11 +71,12 @@ function App() {
             }
           />
           <Route path="/siswa" element={<SiswaPage onShowToast={showToast} />} />
+          <Route path="/register" element={<RegisterPage onShowToast={showToast} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 
-      <Footer />
+      {!isAuthPage && <Footer />}
       <Toast message={toastMessage} />
     </>
   );
