@@ -5,7 +5,11 @@ import Header from "./components/Header.jsx";
 import Toast from "./components/Toast.jsx";
 import { statuses, tasks } from "./data/ojtData.js";
 import BerandaPage from "./pages/BerandaPage.jsx";
+<<<<<<< HEAD
 import LoginPage from "./pages/LoginPage.jsx";
+=======
+import RegisterPage from "./pages/RegisterPage.jsx";
+>>>>>>> upstream/main
 import SiswaPage from "./pages/SiswaPage.jsx";
 import TargetPage from "./pages/TargetPage.jsx";
 import TugasPage from "./pages/TugasPage.jsx";
@@ -15,7 +19,11 @@ const routeTitles = {
   "/target": "Target",
   "/tugas": "Tugas",
   "/siswa": "Siswa",
+<<<<<<< HEAD
   "/login": "Login",
+=======
+  "/register": "Register",
+>>>>>>> upstream/main
 };
 
 function App() {
@@ -24,6 +32,8 @@ function App() {
   const [taskStatuses, setTaskStatuses] = useState(() => tasks.map((task) => task[5]));
   const [toastMessage, setToastMessage] = useState("");
   const [currentUser, setCurrentUser] = useState(null);
+
+  const isAuthPage = pathname === "/register" || pathname === "/login";
 
   useEffect(() => {
     const pageTitle = routeTitles[pathname] || "Beranda";
@@ -44,7 +54,7 @@ function App() {
     setTaskStatuses((current) =>
       current.map((status, taskIndex) => (taskIndex === index ? nextStatus : status)),
     );
-    showToast(`${tasks[index][0]} diubah menjadi ${statuses[nextStatus]}`);
+    showToast(`${tasks[index][0]} diubah menjadi${statuses[nextStatus]}`);
   };
 
   const handleLogout = () => {
@@ -54,7 +64,11 @@ function App() {
 
   return (
     <>
+<<<<<<< HEAD
       <Header currentUser={currentUser} onLogout={handleLogout} />
+=======
+      {!isAuthPage && <Header />}
+>>>>>>> upstream/main
 
       <main>
         <Routes>
@@ -75,6 +89,7 @@ function App() {
             }
           />
           <Route path="/siswa" element={<SiswaPage onShowToast={showToast} />} />
+<<<<<<< HEAD
           <Route
             path="/login"
             element={
@@ -86,11 +101,14 @@ function App() {
               />
             }
           />
+=======
+          <Route path="/register" element={<RegisterPage onShowToast={showToast} />} />
+>>>>>>> upstream/main
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 
-      <Footer />
+      {!isAuthPage && <Footer />}
       <Toast message={toastMessage} />
     </>
   );
