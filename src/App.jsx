@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Footer from "./components/Footer.jsx";
@@ -5,11 +6,8 @@ import Header from "./components/Header.jsx";
 import Toast from "./components/Toast.jsx";
 import { statuses, tasks } from "./data/ojtData.js";
 import BerandaPage from "./pages/BerandaPage.jsx";
-<<<<<<< HEAD
 import LoginPage from "./pages/LoginPage.jsx";
-=======
 import RegisterPage from "./pages/RegisterPage.jsx";
->>>>>>> upstream/main
 import SiswaPage from "./pages/SiswaPage.jsx";
 import TargetPage from "./pages/TargetPage.jsx";
 import TugasPage from "./pages/TugasPage.jsx";
@@ -19,17 +17,16 @@ const routeTitles = {
   "/target": "Target",
   "/tugas": "Tugas",
   "/siswa": "Siswa",
-<<<<<<< HEAD
   "/login": "Login",
-=======
   "/register": "Register",
->>>>>>> upstream/main
 };
 
 function App() {
   const { pathname } = useLocation();
   const [taskFilter, setTaskFilter] = useState("all");
-  const [taskStatuses, setTaskStatuses] = useState(() => tasks.map((task) => task[5]));
+  const [taskStatuses, setTaskStatuses] = useState(() =>
+    tasks.map((task) => task[5])
+  );
   const [toastMessage, setToastMessage] = useState("");
   const [currentUser, setCurrentUser] = useState(null);
 
@@ -43,6 +40,7 @@ function App() {
 
   useEffect(() => {
     if (!toastMessage) return undefined;
+
     const timeout = window.setTimeout(() => setToastMessage(""), 2200);
     return () => window.clearTimeout(timeout);
   }, [toastMessage]);
@@ -51,9 +49,13 @@ function App() {
 
   const changeTaskStatus = (index) => {
     const nextStatus = (taskStatuses[index] + 1) % statuses.length;
+
     setTaskStatuses((current) =>
-      current.map((status, taskIndex) => (taskIndex === index ? nextStatus : status)),
+      current.map((status, taskIndex) =>
+        taskIndex === index ? nextStatus : status
+      )
     );
+
     showToast(`${tasks[index][0]} diubah menjadi${statuses[nextStatus]}`);
   };
 
@@ -64,19 +66,26 @@ function App() {
 
   return (
     <>
-<<<<<<< HEAD
-      <Header currentUser={currentUser} onLogout={handleLogout} />
-=======
-      {!isAuthPage && <Header />}
->>>>>>> upstream/main
+      {!isAuthPage && (
+        <Header
+          currentUser={currentUser}
+          onLogout={handleLogout}
+        />
+      )}
 
       <main>
         <Routes>
           <Route
             path="/"
-            element={<BerandaPage onSelectTeamTasks={() => setTaskFilter("all")} />}
+            element={
+              <BerandaPage
+                onSelectTeamTasks={() => setTaskFilter("all")}
+              />
+            }
           />
+
           <Route path="/target" element={<TargetPage />} />
+
           <Route
             path="/tugas"
             element={
@@ -88,8 +97,12 @@ function App() {
               />
             }
           />
-          <Route path="/siswa" element={<SiswaPage onShowToast={showToast} />} />
-<<<<<<< HEAD
+
+          <Route
+            path="/siswa"
+            element={<SiswaPage onShowToast={showToast} />}
+          />
+
           <Route
             path="/login"
             element={
@@ -101,14 +114,18 @@ function App() {
               />
             }
           />
-=======
-          <Route path="/register" element={<RegisterPage onShowToast={showToast} />} />
->>>>>>> upstream/main
+
+          <Route
+            path="/register"
+            element={<RegisterPage onShowToast={showToast} />}
+          />
+
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 
       {!isAuthPage && <Footer />}
+
       <Toast message={toastMessage} />
     </>
   );
